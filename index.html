@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAKI STUDIO — Spesialis Celana Modern</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F8F6F2',
+            sand: '#EFEBE3',
+            ink: '#1C1917',
+            muted: '#6B655E',
+            accent: '#8C6A4A',
+            accentDark: '#705338',
+            line: '#E4DFD5',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F6F2;
+      color: #1C1917;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-slide-in {
+      animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+  <!-- Announcement Bar -->
+  <div class="bg-ink text-linen text-xs tracking-wider py-2.5 px-4 text-center">
+    GRATIS ONGKIR SELURUH INDONESIA UNTUK PEMBELIAN DI ATAS <span class="font-semibold">RP 500.000</span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-linen/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a href="#" class="font-editorial text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+          KAKI <span class="italic font-medium text-accent">Studio</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
+          <a href="#katalog" onclick="setCategory('Semua')" class="hover:text-ink transition-colors">Koleksi</a>
+          <a href="#katalog" onclick="setCategory('Chino')" class="hover:text-ink transition-colors">Chino</a>
+          <a href="#katalog" onclick="setCategory('Denim')" class="hover:text-ink transition-colors">Denim</a>
+          <a href="#katalog" onclick="setCategory('Trouser')" class="hover:text-ink transition-colors">Trouser</a>
+          <a href="#panduan" class="hover:text-ink transition-colors">Panduan Ukuran</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Search -->
+        <div class="relative hidden sm:block">
+          <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Cari celana..."
+            oninput="renderProducts()"
+            class="pl-9 pr-4 py-1.5 text-sm bg-sand/70 border border-line rounded-full focus:outline-none focus:border-accent w-44 lg:w-56 transition-all"
+          />
+        </div>
+
+        <!-- Cart Button -->
+        <button
+          onclick="openCart()"
+          class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-ink text-linen text-sm font-medium hover:bg-accentDark transition-colors"
+          aria-label="Buka keranjang belanja"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="hidden sm:inline">Tas</span>
+          <span
+            id="cartCount"
+            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-semibold rounded-full bg-accent text-white"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand border border-line text-xs font-medium text-accent tracking-wide uppercase">
+            Koleksi Essensial 2026
+          </div>
+          <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-medium leading-[1.03] text-ink">
+            Potongan presisi untuk <span class="italic text-accent">setiap langkah</span> harian.
+          </h1>
+          <p class="text-muted text-base sm:text-lg leading-relaxed max-w-xl">
+            Kami hanya fokus membuat satu hal dengan sempurna: celana. Dari katun twill yang bernapas, denim selvedge berkarakter, hingga trouser tailored yang rapi sepanjang hari.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#katalog" class="px-7 py-3.5 rounded-full bg-ink text-linen text-sm font-semibold hover:bg-accentDark transition-colors">
+              Belanja Koleksi
+            </a>
+            <button onclick="openSizeGuide()" class="px-7 py-3.5 rounded-full border border-ink/25 text-ink text-sm font-semibold hover:border-ink transition-colors">
+              Panduan Ukuran
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-line max-w-md">
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">100%</p>
+              <p class="text-xs text-muted mt-0.5">Fokus Celana</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">28–36</p>
+              <p class="text-xs text-muted mt-0.5">Ukuran Lengkap</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">14 Hari</p>
+              <p class="text-xs text-muted mt-0.5">Tukar Ukuran</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative">
+          <div class="aspect-[4/5] sm:aspect-[5/5] rounded-2xl overflow-hidden bg-sand shadow-xl shadow-ink/5">
+            <img
+              src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1000&q=85"
+              alt="Koleksi Celana KAKI Studio"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+          <div class="hidden sm:flex items-center gap-3 absolute bottom-6 left-6 bg-linen/95 backdrop-blur-sm border border-line rounded-xl p-3.5 shadow-lg">
+            <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center text-accent">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-ink">Garansi Jahitan 1 Tahun</p>
+              <p class="text-[11px] text-muted">Perbaikan gratis di studio kami</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent mb-2">Katalog</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ink">Pilih Siluet Favoritmu</h2>
+      </div>
+
+      <!-- Mobile Search -->
+      <div class="relative sm:hidden">
+        <input
+          type="text"
+          placeholder="Cari celana..."
+          oninput="document.getElementById('searchInput').value = this.value; renderProducts();"
+          class="w-full pl-4 pr-4 py-2.5 text-sm bg-sand border border-line rounded-full focus:outline-none focus:border-accent"
+        />
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1"></div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20">
+      <p class="font-editorial text-2xl text-ink mb-2">Tidak ada celana yang cocok</p>
+      <p class="text-sm text-muted mb-5">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+      <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-ink text-linen text-sm font-medium">
+        Reset Filter
+      </button>
+    </div>
+  </section>
+
+  <!-- Value Props / Size Guide Anchor -->
+  <section id="panduan" class="bg-sand border-y border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
+        <div class="space-y-2.5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent">01. Material Premium</p>
+          <h3 class="font-editorial text-2xl font-medium text-ink">Nyaman Dipakai Seharian</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Menggunakan katun twill stretch 2% dan denim breathable agar tetap leluasa bergerak dari pagi hingga malam.
+          </p>
+        </div>
+        <div class="space-y-2.5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent">02. Potongan Akurat</p>
+          <h3 class="font-editorial text-2xl font-medium text-ink">Standar Ukuran Lokal</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Pola dirancang khusus untuk proporsi tubuh Indonesia sehingga pas di pinggang tanpa perlu sering vermak.
+          </p>
+        </div>
+        <div class="space-y-2.5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent">03. Bebas Risiko</p>
+          <h3 class="font-editorial text-2xl font-medium text-ink">Tukar Ukuran Gratis</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Kurang pas? Ajukan penukaran ukuran dalam 14 hari setelah paket diterima tanpa biaya tambahan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-linen/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="space-y-3">
+        <p class="font-editorial text-3xl text-linen font-semibold">KAKI <span class="italic font-medium text-accent">Studio</span></p>
+        <p class="text-sm leading-relaxed text-linen/65">
+          Studio khusus celana dengan desain minimalis modern, material terpilih, dan kenyamanan jangka panjang.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-linen mb-4">Kategori</h4>
+        <ul class="space-y-2.5 text-sm text-linen/70">
+          <li><a href="#katalog" onclick="setCategory('Chino')" class="hover:text-linen">Chino Pants</a></li>
+          <li><a href="#katalog" onclick="setCategory('Denim')" class="hover:text-linen">Denim & Jeans</a></li>
+          <li><a href="#katalog" onclick="setCategory('Trouser')" class="hover:text-linen">Tailored Trouser</a></li>
+          <li><a href="#katalog" onclick="setCategory('Cargo')" class="hover:text-linen">Modern Cargo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-linen mb-4">Layanan</h4>
+        <ul class="space-y-2.5 text-sm text-linen/70">
+          <li><button onclick="openSizeGuide()" class="hover:text-linen">Panduan Ukuran</button></li>
+          <li><a href="#panduan" class="hover:text-linen">Kebijakan Tukar 14 Hari</a></li>
+          <li><a href="#panduan" class="hover:text-linen">Pengiriman & Ongkir</a></li>
+          <li><a href="#panduan" class="hover:text-linen">Perawatan Kain</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-linen mb-4">Newsletter</h4>
+        <p class="text-sm text-linen/65 mb-3">Dapatkan akses awal untuk rilis warna dan potongan terbaru.</p>
+        <form onsubmit="event.preventDefault(); showToast('Terima kasih sudah berlangganan!'); this.reset();" class="flex gap-2">
+          <input
+            type="email"
+            required
+            placeholder="Email kamu"
+            class="flex-1 px-3.5 py-2 rounded-full bg-white/10 border border-white/15 text-sm text-linen placeholder:text-linen/40 focus:outline-none focus:border-accent"
+          />
+          <button type="submit" class="px-4 py-2 rounded-full bg-accent text-white text-sm font-medium hover:bg-accentDark transition-colors">
+            Gabung
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 px-4 text-center text-xs text-linen/50">
+      © 2026 KAKI Studio. Hak cipta dilindungi.
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-xs">
+    <div class="bg-linen border border-line rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-fade-in grid md:grid-cols-2 relative max-h-[92vh] overflow-y-auto">
+      <button
+        onclick="closeProductModal()"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-linen/90 border border-line flex items-center justify-center text-ink hover:bg-sand"
+        aria-label="Tutup"
+      >✕</button>
+
+      <div class="bg-sand aspect-[4/5] md:aspect-auto">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div>
+            <p id="modalCategory" class="text-xs font-semibold uppercase tracking-widest text-accent"></p>
+            <h3 id="modalTitle" class="font-editorial text-3xl font-medium text-ink mt-1"></h3>
+            <p id="modalPrice" class="text-lg font-semibold text-ink mt-2"></p>
+          </div>
+          <p id="modalDesc" class="text-sm text-muted leading-relaxed"></p>
+
+          <!-- Colors -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink mb-2">
+              Warna: <span id="modalColorLabel" class="font-normal text-muted"></span>
+            </p>
+            <div id="modalColors" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Sizes -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink">Pilih Ukuran</p>
+              <button onclick="openSizeGuide()" class="text-xs underline text-accent hover:text-accentDark">Panduan ukuran</button>
+            </div>
+            <div id="modalSizes" class="grid grid-cols-5 gap-2"></div>
+          </div>
+        </div>
+
+        <button
+          onclick="addSelectedToCart()"
+          class="w-full py-3.5 rounded-full bg-ink text-linen text-sm font-semibold hover:bg-accentDark transition-colors"
+        >
+          Tambah ke Tas Belanja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div id="sizeGuideModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-xs">
+    <div class="bg-linen border border-line rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl animate-fade-in relative">
+      <button
+        onclick="closeSizeGuide()"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sand flex items-center justify-center text-ink hover:bg-line"
+      >✕</button>
+      <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-1">Panduan Ukuran</p>
+      <h3 class="font-editorial text-3xl font-medium text-ink mb-4">Tabel Ukuran (cm)</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="border-b border-line text-xs uppercase text-muted">
+              <th class="py-2.5 pr-4">Ukuran</th>
+              <th class="py-2.5 px-3">Pinggang</th>
+              <th class="py-2.5 px-3">Pinggul</th>
+              <th class="py-2.5 pl-3">Panjang</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            <tr><td class="py-2.5 font-semibold">28</td><td class="px-3">74</td><td class="px-3">94</td><td class="pl-3">99</td></tr>
+            <tr><td class="py-2.5 font-semibold">30</td><td class="px-3">79</td><td class="px-3">99</td><td class="pl-3">100</td></tr>
+            <tr><td class="py-2.5 font-semibold">32</td><td class="px-3">84</td><td class="px-3">104</td><td class="pl-3">101</td></tr>
+            <tr><td class="py-2.5 font-semibold">34</td><td class="px-3">89</td><td class="px-3">109</td><td class="pl-3">102</td></tr>
+            <tr><td class="py-2.5 font-semibold">36</td><td class="px-3">94</td><td class="px-3">114</td><td class="pl-3">103</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-muted mt-4 leading-relaxed">
+        *Toleransi ukuran 1–2 cm karena proses pencucian kain. Jika berada di antara dua ukuran, disarankan memilih satu nomor lebih besar untuk potongan santai.
+      </p>
+    </div>
+  </div>
+
+  <!-- Cart Slide-Over -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCart()" class="absolute inset-0 bg-ink/45 backdrop-blur-xs animate-fade-in"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-linen shadow-2xl flex flex-col animate-slide-in">
+      <!-- Header -->
+      <div class="px-6 py-5 border-b border-line flex items-center justify-between">
+        <h3 class="font-editorial text-2xl font-medium text-ink">Tas Belanja</h3>
+        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-sand flex items-center justify-center hover:bg-line">✕</button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="px-6 py-3.5 bg-sand/70 border-b border-line">
+        <p id="shippingText" class="text-xs text-ink mb-2"></p>
+        <div class="h-1.5 w-full bg-line rounded-full overflow-hidden">
+          <div id="shippingBar" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Items -->
+      <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-5 space-y-5"></div>
+
+      <!-- Footer -->
+      <div class="px-6 py-5 border-t border-line bg-linen space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted">Subtotal</span>
+          <span id="cartSubtotal" class="font-semibold text-base text-ink">Rp 0</span>
+        </div>
+        <button
+          id="checkoutBtn"
+          onclick="checkout()"
+          class="w-full py-3.5 rounded-full bg-ink text-linen text-sm font-semibold hover:bg-accentDark transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Checkout Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-2.5 rounded-full bg-ink text-linen text-sm font-medium shadow-xl"></div>
+
+  <script>
+    const FREE_SHIPPING_THRESHOLD = 500000;
+
+    const PRODUCTS = [
+      {
+        id: 'chino-relaxed-sand',
+        name: 'Avara Relaxed Chino',
+        category: 'Chino',
+        price: 389000,
+        badge: 'Terlaris',
+        description: 'Celana chino berbahan katun twill 2% stretch dengan siluet tapered yang rapi. Cocok untuk kerja kasual maupun akhir pekan.',
+        image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=85',
+        colors: [
+          { name: 'Khaki', hex: '#C2B299' },
+          { name: 'Olive', hex: '#5C6148' },
+          { name: 'Charcoal', hex: '#383836' },
+        ],
+        sizes: ['28', '30', '32', '34', '36'],
+      },
+      {
+        id: 'trouser-pleated-ink',
+        name: 'Sora Pleated Trouser',
+        category: 'Trouser',
+        price: 459000,
+        badge: 'Baru',
+        description: 'Trouser dengan lipatan ganda di bagian depan, jatuh rapi, dan tidak mudah kusut. Ideal dipadukan dengan kemeja maupun kaos polos.',
+        image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=85',
+        colors: [
+          { name: 'Hitam', hex: '#1F1E1C' },
+          { name: 'Taupe', hex: '#9E8E7E' },
+          { name: 'Navy', hex: '#263142' },
+        ],
+        sizes: ['28', '30', '32', '34', '36'],
+      },
+      {
+        id: 'denim-straight-indigo',
+        name: 'Bima Straight Denim',
+        category: 'Denim',
+        price: 549000,
+        badge: 'Favorit',
+        description: 'Denim 13.5oz dengan potongan lurus klasik yang semakin nyaman dan berkarakter seiring pemakaian.',
+        image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=85',
+        colors: [
+          { name: 'Indigo', hex: '#2E435B' },
+          { name: 'Washed Blue', hex: '#6E859E' },
+          { name: 'Ecru', hex: '#E6E0D3' },
+        ],
+        sizes: ['28', '30', '32', '34', '36'],
+      },
+      {
+        id: 'cargo-minimal-olive',
+        name: 'Karsa Utility Cargo',
+        category: 'Cargo',
+        price: 429000,
+        badge: '',
+        description: 'Cargo modern dengan saku samping rata (flat pocket) agar tetap terlihat ramping dan fungsional.',
+        image: 'https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=800&q=85',
+        colors: [
+          { name: 'Sage Olive', hex: '#676B55' },
+          { name: 'Hitam', hex: '#222120' },
+          { name: 'Sand', hex: '#CBBBA4' },
+        ],
+        sizes: ['28', '30', '32', '34', '36'],
+      },
+      {
+        id: 'trouser-linen-cream',
+        name: 'Loka Linen Trouser',
+        category: 'Trouser',
+        price: 419000,
+        badge: 'Limited',
+        description: 'Perpaduan katun dan linen alami yang sejuk di iklim tropis, dilengkapi tali pinggang tersembunyi.',
+        image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=800&q=85',
+        colors: [
+          { name: 'Krem', hex: '#E5DDD0' },
+          { name: 'Cokelat', hex: '#7C5D43' },
+        ],
+        sizes: ['28', '30', '32', '34', '36'],
+      },
+      {
+        id: 'chino-slim-navy',
+        name: 'Tala Slim Chino',
+        category: 'Chino',
+        price: 369000,
+        badge: '',
+        description: 'Potongan slim fit yang bersih dari pinggul hingga mata kaki. Serbaguna untuk aktivitas kantor harian.',
+        image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=85',
+        colors: [
+          { name: 'Navy', hex: '#273245' },
+          { name: 'Beige', hex: '#CFC1A8' },
+          { name: 'Hitam', hex: '#1C1917' },
+        ],
+        sizes: ['28', '30', '32', '34', '36'],
+      },
+      {
+        id: 'denim-wide-vintage',
+        name: 'Raka Wide Denim',
+        category: 'Denim',
+        price: 569000,
+        badge: 'Baru',
+        description: 'Siluet wide-leg santai dengan pencucian vintage lembut yang memberi ruang gerak maksimal.',
+        image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=85',
+        colors: [
+          { name: 'Vintage Blue', hex: '#637C96' },
+          { name: 'Hitam Faded', hex: '#3D3D3C' },
+        ],
+        sizes: ['28', '30', '32', '34', '36'],
+      },
+      {
+        id: 'cargo-tapered-sand',
+        name: 'Nala Tapered Cargo',
+        category: 'Cargo',
+        price: 449000,
+        badge: '',
+        description: 'Celana cargo ringan dengan bahan ripstop halus dan karet pergelangan kaki opsional.',
+        image: 'https://images.unsplash.com/photo-1551854838-212c50b4c184?auto=format&fit=crop&w=800&q=85',
+        colors: [
+          { name: 'Stone', hex: '#BEB5A7' },
+          { name: 'Espresso', hex: '#4B3A2F' },
+        ],
+        sizes: ['28', '30', '32', '34', '36'],
+      },
+    ];
+
+    const CATEGORIES = ['Semua', 'Chino', 'Denim', 'Trouser', 'Cargo'];
+
+    let activeCategory = 'Semua';
+    let cart = [];
+    let selectedProduct = null;
+    let selectedColor = '';
+    let selectedSize = '';
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === activeCategory;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all border ${
+              active
+                ? 'bg-ink text-linen border-ink'
+                : 'bg-transparent text-muted border-line hover:border-ink/40 hover:text-ink'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'Semua';
+      document.getElementById('searchInput').value = '';
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
+        const matchQuery =
+          p.name.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((p) => `
+        <article class="group flex flex-col">
+          <div
+            onclick="openProductModal('${p.id}')"
+            class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand cursor-pointer mb-4"
+          >
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            ${
+              p.badge
+                ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-linen/95 text-[11px] font-semibold tracking-wide text-ink">${p.badge}</span>`
+                : ''
+            }
+            <button
+              onclick="event.stopPropagation(); openProductModal('${p.id}')"
+              class="absolute bottom-3 left-3 right-3 py-2.5 rounded-full bg-linen/95 text-ink text-xs font-semibold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 hover:bg-ink hover:text-linen"
+            >
+              Pilih Ukuran & Warna
+            </button>
+          </div>
+
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-wider text-muted">${p.category}</p>
+              <h3
+                onclick="openProductModal('${p.id}')"
+                class="font-editorial text-xl font-medium text-ink hover:text-accent cursor-pointer transition-colors"
+              >
+                ${p.name}
+              </h3>
+            </div>
+            <p class="text-sm font-semibold text-ink whitespace-nowrap pt-4">${formatRupiah(p.price)}</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 mt-2">
+            ${p.colors
+              .map(
+                (c) => `<span title="${c.name}" class="w-3.5 h-3.5 rounded-full border border-ink/15" style="background-color:${c.hex}"></span>`
+              )
+              .join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openProductModal(id) {
+      selectedProduct = PRODUCTS.find((p) => p.id === id);
+      if (!selectedProduct) return;
+
+      selectedColor = selectedProduct.colors[0].name;
+      selectedSize = selectedProduct.sizes[1] || selectedProduct.sizes[0];
+
+      document.getElementById('modalImage').src = selectedProduct.image;
+      document.getElementById('modalCategory').textContent = selectedProduct.category;
+      document.getElementById('modalTitle').textContent = selectedProduct.name;
+      document.getElementById('modalPrice').textContent = formatRupiah(selectedProduct.price);
+      document.getElementById('modalDesc').textContent = selectedProduct.description;
+
+      renderModalOptions();
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderModalOptions() {
+      document.getElementById('modalColorLabel').textContent = selectedColor;
+      document.getElementById('modalColors').innerHTML = selectedProduct.colors
+        .map((c) => {
+          const active = c.name === selectedColor;
+          return `
+            <button
+              onclick="selectedColor='${c.name}'; renderModalOptions();"
+              class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${
+                active ? 'border-ink bg-ink text-linen' : 'border-line bg-sand/60 text-ink hover:border-ink/40'
+              }"
+            >
+              <span class="w-3 h-3 rounded-full border border-white/40" style="background-color:${c.hex}"></span>
+              ${c.name}
+            </button>
+          `;
+        })
+        .join('');
+
+      document.getElementById('modalSizes').innerHTML = selectedProduct.sizes
+        .map((s) => {
+          const active = s === selectedSize;
+          return `
+            <button
+              onclick="selectedSize='${s}'; renderModalOptions();"
+              class="py-2 rounded-lg border text-sm font-medium transition-all ${
+                active ? 'border-ink bg-ink text-linen' : 'border-line bg-transparent text-ink hover:border-ink/40'
+              }"
+            >
+              ${s}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openSizeGuide() {
+      const modal = document.getElementById('sizeGuideModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSizeGuide() {
+      const modal = document.getElementById('sizeGuideModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addSelectedToCart() {
+      if (!selectedProduct) return;
+      const key = `${selectedProduct.id}-${selectedColor}-${selectedSize}`;
+      const existing = cart.find((item) => item.key === key);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: selectedProduct.id,
+          name: selectedProduct.name,
+          price: selectedProduct.price,
+          image: selectedProduct.image,
+          color: selectedColor,
+          size: selectedSize,
+          qty: 1,
+        });
+      }
+
+      closeProductModal();
+      updateCartUI();
+      openCart();
+      showToast(`${selectedProduct.name} ditambahkan ke tas`);
+    }
+
+    function changeQty(key, delta) {
+      const idx = cart.findIndex((i) => i.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('cartCount').textContent = totalItems;
+      document.getElementById('cartSubtotal').textContent = formatRupiah(subtotal);
+
+      const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+      const percent = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+      document.getElementById('shippingBar').style.width = `${percent}%`;
+      document.getElementById('shippingText').innerHTML =
+        remaining === 0
+          ? 'Selamat! Kamu mendapatkan <strong>Gratis Ongkir</strong>.'
+          : `Tambah <strong>${formatRupiah(remaining)}</strong> lagi untuk <strong>Gratis Ongkir</strong>.`;
+
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      checkoutBtn.disabled = cart.length === 0;
+
+      const itemsContainer = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <p class="font-editorial text-2xl text-ink mb-2">Tas belanja masih kosong</p>
+            <p class="text-sm text-muted mb-5">Yuk pilih celana favoritmu dari koleksi kami.</p>
+            <button onclick="closeCart()" class="px-5 py-2.5 rounded-full bg-ink text-linen text-sm font-medium">
+              Lihat Katalog
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="flex gap-4 pb-5 border-b border-line last:border-b-0">
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-24 rounded-xl object-cover bg-sand flex-shrink-0" />
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-editorial text-lg font-medium text-ink leading-tight">${item.name}</h4>
+                <p class="text-xs text-muted mt-0.5">${item.color} · Ukuran ${item.size}</p>
+              </div>
+              <div class="flex items-center justify-between mt-3">
+                <div class="inline-flex items-center border border-line rounded-full">
+                  <button onclick="changeQty('${item.key}', -1)" class="w-7 h-7 flex items-center justify-center text-sm hover:bg-sand rounded-l-full">−</button>
+                  <span class="px-2.5 text-xs font-semibold">${item.qty}</span>
+                  <button onclick="changeQty('${item.key}', 1)" class="w-7 h-7 flex items-center justify-center text-sm hover:bg-sand rounded-r-full">+</button>
+                </div>
+                <p class="text-sm font-semibold text-ink">${formatRupiah(item.price * item.qty)}</p>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function openCart() {
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      cart = [];
+      updateCartUI();
+      closeCart();
+      showToast(`Pesanan berhasil! Total ${formatRupiah(total)}`);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Init
+    renderCategoryTabs();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
